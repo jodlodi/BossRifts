@@ -11,7 +11,6 @@ import io.github.jodlodi.bossrifts.util.iRift;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.storage.LevelResource;
 import org.jspecify.annotations.NullMarked;
 
@@ -103,7 +102,7 @@ public class FabricConfigHelper implements IConfigHelper {
 		this.expireSpan = readInt(json, KEY_EXPIRE, AnimUtil.minutesToTicks(5));
 		this.oneTimeUse = readBoolean(json, KEY_ONE_TIME, true);
 		this.expCost = readDouble(json, KEY_EXP_COST, -1.0D);
-		this.range = Mth.clamp(readDouble(json, KEY_RANGE, 2.5D), MIN_RANGE, MAX_RANGE);
+		this.range = Math.clamp(readDouble(json, KEY_RANGE, 2.5D), MIN_RANGE, MAX_RANGE);
 		this.riftAggregatorSetSpawn = readBoolean(json, KEY_SPAWN, true);
 	}
 

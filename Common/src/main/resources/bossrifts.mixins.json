@@ -10,9 +10,6 @@
     "accessor.SimpleParticleTypeAccessor"
   ],
   "client": [
-    "model.ItemModelsMixin",
-    "model.SelectItemModelPropertiesMixin",
-    "model.SpecialModelRenderersMixin"
   ],
   "server": [],
   "injectors": {

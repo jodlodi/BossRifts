@@ -22,21 +22,17 @@ import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.*;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.MultiRegistryBootstrap;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.packs.VanillaRecipeProvider;
-import net.minecraft.data.registries.RegistryPatchGenerator;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryDataLoader;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityTypes;
@@ -51,15 +47,19 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplate;
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import org.joml.Vector3f;
 import org.jspecify.annotations.NullMarked;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -71,39 +71,16 @@ public class ModData {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput output = generator.getPackOutput();
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getReloadableLookupProvider();
-
-		generator.addProvider(true, new ModModelGen(output));
-		generator.addProvider(true, ModRegistries.forReloadableLayer(output, event.getWorldLookupProvider(), lookupProvider));
-		generator.addProvider(true, new ModSoundDefinitions(output));
-		generator.addProvider(true, new ModEntityTags(output, lookupProvider));
-		generator.addProvider(true, new ModLang(output));
+		event.addProvider(ModModelGen::new);
+		event.addProvider(ModSoundDefinitions::new);
+		event.addProvider(ModEntityTags::new);
+		event.addProvider(ModLang::new);
 	}
 
-	private static class ModRegistries {
-		public static final RegistrySetBuilder RELOADABLE_BUILDER = new RegistrySetBuilder().add(new MultiRegistryBootstrap() {
-			@Override
-			public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
-				return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
-			}
-
-			@Override
-			public void run(MultiRegistryBootstrap.BootstrapGetter registries) {
-				new ModCrafting(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT)).buildRecipes();
-			}
-		});
-
-		public static DatapackBuiltinEntriesProvider forReloadableLayer(PackOutput output, CompletableFuture<HolderLookup.Provider> worldRegistries, CompletableFuture<HolderLookup.Provider> reloadableRegistries) {
-			return new DatapackBuiltinEntriesProvider(
-					output,
-					Constants.MOD_ID + "_reloadable",
-					RegistryDataLoader.RELOADABLE_REGISTRIES,
-					RegistryPatchGenerator.createReloadableLookup(worldRegistries, reloadableRegistries, RELOADABLE_BUILDER),
-					Set.of("minecraft", Constants.MOD_ID)
-			);
-		}
+	@SubscribeEvent
+	public static void gatherReg(GatherDataRegistryEntriesEvent event) {
+		DatapackRegistryGatherer gatherer = event.gatherFor(Constants.MOD_ID);
+		gatherer.recipe(ModCrafting::new);
 	}
 
 	private static class ModCrafting extends VanillaRecipeProvider {
@@ -143,7 +120,7 @@ public class ModData {
 		private final PackOutput.PathProvider models;
 
 		public ModModelGen(PackOutput output) {
-			super(output, Constants.MOD_ID);
+			super(output);
 			this.blocks = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
 			this.items = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
 			this.models = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models");
@@ -372,7 +349,7 @@ public class ModData {
 		public static final Map<String, String> AUTO_GENERATOR = new HashMap<>();
 
 		public ModLang(PackOutput output) {
-			super(output, Constants.MOD_ID, "en_us");
+			super(output, "en_us");
 		}
 
 		@Override
@@ -398,7 +375,7 @@ public class ModData {
 	private static class ModEntityTags extends EntityTypeTagsProvider {
 
 		public ModEntityTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-			super(output, lookupProvider, Constants.MOD_ID);
+			super(output, lookupProvider);
 		}
 
 		@Override
@@ -467,7 +444,7 @@ public class ModData {
 	private static class ModSoundDefinitions extends SoundDefinitionsProvider {
 
 		protected ModSoundDefinitions(PackOutput output) {
-			super(output, Constants.MOD_ID);
+			super(output);
 		}
 
 		@Override

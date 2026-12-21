@@ -1,4 +1,4 @@
-// 26.3	2026-11-26T10:28:11.0746317	Registries for bossrifts_reloadable
+// 26.4.1	2026-12-21T22:27:21.4186898	bossrifts-global/Registries for Reloadable (bossrifts[1]): [bossrifts]
 0c6bbfa86fad29b8118d35bf81ed7d947691df97 data/bossrifts/advancement/recipes/misc/rift_aggregator.json
 cf8c0928294bf6f0b01c7975c01401683dec391b data/bossrifts/advancement/recipes/misc/rift_pearl.json
 f51741e5689d9f8d6efeca43bb6c9c761c3fd467 data/bossrifts/recipe/rift_aggregator.json

@@ -8,6 +8,7 @@ import java.util.ServiceLoader;
 
 @NullMarked
 public class Services {
+    public static final IClientRegistryHelper CLIENT_REGISTRY = load(IClientRegistryHelper.class);
     public static final IClientHooksHelper CLIENT_HOOKS = load(IClientHooksHelper.class);
     public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
     public static final IRegistryHelper REGISTRY = load(IRegistryHelper.class);

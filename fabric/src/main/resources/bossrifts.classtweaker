@@ -3,3 +3,11 @@ classTweaker v1 official
 accessible class net/minecraft/server/level/ServerPlayer$RespawnPosAngle
 accessible method net/minecraft/server/level/ServerPlayer$RespawnPosAngle <init> (Lnet/minecraft/world/phys/Vec3;FF)V
 accessible method net/minecraft/server/level/ServerPlayer findRespawnAndUseSpawnBlock (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer$RespawnConfig;Z)Ljava/util/Optional;
+accessible method net/minecraft/client/particle/ParticleResources register (Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/client/particle/ParticleResources$SpriteParticleRegistration;)V
+accessible class net/minecraft/client/particle/ParticleResources$SpriteParticleRegistration
+accessible method net/minecraft/client/renderer/blockentity/BlockEntityRenderers register (Lnet/minecraft/core/WritableRegistry;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/client/renderer/blockentity/BlockEntityRendererProvider;)V
+
+accessible class net/minecraft/client/particle/ParticleResources$MutableSpriteSet
+accessible method net/minecraft/client/particle/ParticleResources$MutableSpriteSet <init> ()V
+accessible method net/minecraft/client/particle/ParticleResources particleTypeKey (Lnet/minecraft/core/particles/ParticleType;)Lnet/minecraft/resources/ResourceKey;
+accessible field net/minecraft/client/particle/ParticleResources SPRITE_SETS Ljava/util/Map;

@@ -67,7 +67,7 @@ public interface iRift<T> {
 			float f1 = Mth.wrapDegrees(entity.getYRot());
 			float f = Mth.wrapDegrees(entity.getXRot());
 
-			f = Mth.clamp(f, -90.0F, 90.0F);
+			f = Math.clamp(f, -90.0F, 90.0F);
 			if (spawnWorld == entity.level()) {
 				entity.moveOrInterpolateTo(mod, f1, f);
 				entity.setYHeadRot(f1);

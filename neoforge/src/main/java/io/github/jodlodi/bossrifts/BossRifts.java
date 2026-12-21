@@ -23,6 +23,6 @@ public class BossRifts {
 		NeoForgeRegistryHelper.SOUND_TYPES.register(bus);
 		NeoForgeRegistryHelper.ITEMS.register(bus);
 
-		container.registerConfig(ModConfig.Type.SERVER, NeoForgeConfigHelper.SPEC);
+		container.registerConfig(ModConfig.Type.SYNCED, NeoForgeConfigHelper.SPEC);//FIXME
 	}
 }
